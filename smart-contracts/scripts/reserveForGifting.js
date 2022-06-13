@@ -9,16 +9,17 @@ async function main() {
   }
 
   const MyNFT = await hre.ethers.getContractFactory("MyNFT");
+
   const nft = await MyNFT.attach(
     process.env.CONTRACT_ADDRESS // The deployed contract address
   );
   console.log("MyNFT attached to:", nft.address);
 
-  console.log("reserveForGifting...");
+  console.log("reserveTokens...");
 
-  const res = await nft.reserveForGifting(NUM_TOKENS);
+  const res = await nft.reserveTokens(NUM_TOKENS);
 
-  console.log("reserveForGifting done!", res);
+  console.log("reserveTokens done!", res);
 }
 
 main().catch((error) => {
